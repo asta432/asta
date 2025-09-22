@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Diri</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Fonts untuk Tema Fantasi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1C002B, #330055, #4B007A, #330055, #1C002B);
+            background-size: 400% 400%;
+            color: #E6E6FA; /* Lavender */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            animation: backgroundPan 30s ease infinite;
+        }
+
+        @keyframes backgroundPan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            background-color: rgba(13, 0, 26, 0.6);
+            border-radius: 24px;
+            box-shadow: 0 0 80px rgba(147, 112, 219, 0.4), inset 0 0 30px rgba(147, 112, 219, 0.3);
+            backdrop-filter: blur(20px);
+            max-width: 950px;
+            width: 100%;
+            overflow: hidden;
+            border: 2px solid rgba(147, 112, 219, 0.5);
+            animation: fadeInScale 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(75, 0, 122, 0.8), rgba(122, 0, 184, 0.8));
+            text-align: center;
+            padding: 3rem;
+            position: relative;
+            border-bottom: 2px solid rgba(147, 112, 219, 0.6);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .header h1 {
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 12px #FFD700, 0 0 25px #FFD700;
+            transition: transform 0.4s ease;
+            color: #FFD700;
+        }
+
+        .header h1:hover {
+            transform: translateY(-6px) scale(1.05);
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #FFD700;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.9);
+            transition: transform 0.4s ease, box-shadow 0.6s ease;
+        }
+
+        .profile-img: {
+            transform: scale(1.08) rotate(7deg);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 1.2);
+        }
+
+        .content {
+            padding: 3rem;
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: #FFD700;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #8A2BE2; /* Blue Violet */
+            padding-bottom: 0.75rem;
+            text-shadow: 0 0 12px #D8BFD8;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            height: 3px;
+            background-color: #FFD700;
+            width: 100%;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: drawLine 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes drawLine {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .info-item {
+            background-color: rgba(75, 0, 122, 0.4);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(147, 112, 219, 0.6);
+            transition: transform 0.4s ease, background-color 0.4s ease;
+            box-shadow: 0 0 15px rgba(147, 112, 219, 0.4);
+            opacity: 0;
+            animation: fadeInUp 0.9s ease-out forwards;
+        }
+        .info-item:nth-child(1) { animation-delay: 0.3s; }
+        .info-item:nth-child(2) { animation-delay: 0.5s; }
+        .info-item:nth-child(3) { animation-delay: 0.7s; }
+        .info-item:nth-child(4) { animation-delay: 0.9s; }
+        .info-item:nth-child(5) { animation-delay: 1.1s; }
+        .info-item:nth-child(6) { animation-delay: 1.3s; }
+        .info-item:nth-child(7) { animation-delay: 1.5s; }
+        .info-item:nth-child(8) { animation-delay: 1.7s; }
+        .info-item:nth-child(9) { animation-delay: 1.9s; }
+        .info-item:nth-child(10) { animation-delay: 2.1s; }
+        .info-item:nth-child(11) { animation-delay: 2.3s; }
+        
+        .info-item:hover {
+            background-color: rgba(75, 0, 122, 0.7);
+            transform: translateY(-8px);
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .motto {
+            font-family: 'Cinzel', serif;
+            font-style: italic;
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 1.25rem;
+            color: #FFD700;
+            padding: 2rem;
+            background-color: rgba(75, 0, 122, 0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(147, 112, 219, 0.6);
+            box-shadow: 0 0 15px rgba(147, 112, 219, 0.6);
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 1.5s forwards;
+        }
+        
+        .lang-selector button {
+            background-color: rgba(147, 112, 219, 0.4);
+            color: #E6E6FA;
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+        
+        .lang-selector button.active {
+            background-color: #8A2BE2;
+            color: #FFD700;
+            transform: scale(1.15);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        
+        .list-disc li {
+            position: relative;
+            padding-left: 2rem;
+            transition: transform 0.4s ease;
+        }
+
+        .list-disc li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .list-disc li:hover {
+            transform: translateX(8px);
+        }
+        
+        .chart-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+        
+        .chart-item {
+            background-color: rgba(75, 0, 122, 0.3);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(147, 112, 219, 0.6);
+            box-shadow: 0 0 20px rgba(147, 112, 219, 0.6);
+            transition: box-shadow 0.4s ease;
+        }
+        
+        .chart-item:hover {
+            box-shadow: 0 0 35px rgba(147, 112, 219, 0.9);
+        }
+        
+        .aksara {
+            font-family: 'Noto Sans Javanese', serif;
+        }
+        
+        .falling-particle {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Konten untuk Bahasa Indonesia -->
+    <div id="content-id" class="content active">
+        <!-- Header -->
+        <div class="header">
+            <img src="asta.png" alt="Ilustrasi Karakter Asta Maulida" class="profile-img mx-auto mb-5">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3">ASTA MAULIDA</h1>
+            <p class="text-xl text-white">"Jangan takut gagal, takutlah jika tidak pernah mencoba."</p>
+            <div class="lang-selector flex justify-center space-x-3 mt-5">
+                <button data-lang="id" class="active">ID</button>
+                <button data-lang="en">EN</button>
+                <button data-lang="jv">JV</button>
+                <button data-lang="ar">AR</button>
+            </div>
+        </div>
+
+        <!-- Bagian Biodata Diri -->
+        <div class="section-title">Biodata Diri</div>
+        <div class="info-grid mb-10">
+            <div class="info-item"><p class="info-label">Nama</p><p>Asta Maulida</p></div>
+            <div class="info-item"><p class="info-label">TTL</p><p>Pekalongan, 13 April 2009</p></div>
+            <div class="info-item"><p class="info-label">Alamat</p><p>Desa Dadirejo Timur, Dukuh Suruh, RT 01 RW 08, Tirto, Pekalongan</p></div>
+            <div class="info-item"><p class="info-label">Jenis Kelamin</p><p>Perempuan</p></div>
+            <div class="info-item"><p class="info-label">Agama</p><p>Islam</p></div>
+            <div class="info-item"><p class="info-label">Kewarganegaraan</p><p>Indonesia</p></div>
+            <div class="info-item"><p class="info-label">Status</p><p>Pelajar</p></div>
+            <div class="info-item"><p class="info-label">Email</p><p>astamaulida99@gmail.com</p></div>
+            <div class="info-item"><p class="info-label">No Telpon</p><p>0895-3169-1918</p></div>
+            <div class="info-item"><p class="info-label">Cita-cita</p><p>Pengusaha Sukses</p></div>
+            <div class="info-item"><p class="info-label">Harapan Masa Depan</p><p>Bisa melanjutkan pendidikan ke jenjang yang lebih tinggi</p></div>
+        </div>
+
+        <!-- Bagian Riwayat Pendidikan -->
+        <div class="section-title">Riwayat Pendidikan</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>SDN 01 Dadirejo (2015-2021)</li>
+            <li>SMPN 1 Tirto (2021-2024)</li>
+            <li>SMK Ma'arif NU Tirto (2024)</li>
+        </ul>
+        
+        <!-- Bagian Prestasi -->
+        <div class="section-title">Prestasi</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Peringkat 2 di TPQ</li>
+        </ul>
+
+        <!-- Bagian Ketrampilan -->
+        <div class="section-title">Ketrampilan</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Memiliki kemampuan mendesain desain grafis dengan canva</li>
+            <li>Memasak</li>
+        </ul>
+
+        <!-- Bagian Riwayat Hidup / Pengalaman -->
+        <div class="section-title">Riwayat Hidup / Pengalaman</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Mengikuti Ekstrakulikuler menari</li>
+        </ul>
+        
+        <!-- Bagian Statistik -->
+        <div class="section-title">Statistik Kegiatan & Hobi</div>
+        <div class="chart-container">
+            <div class="chart-item">
+                <canvas id="barChart"></canvas>
+            </div>
+            <div class="chart-item">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-item md:col-span-2">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="motto text-center">
+            "Syukuri apa yang ada, perjuangkan apa yang dicita-citakan."
+            <br>
+            <span class="font-semibold">–Asta</span>
+        </footer>
+    </div>
+
+    <!-- Konten untuk Bahasa Inggris -->
+    <div id="content-en" class="content">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://placehold.co/160x160/4B007A/FFD700?text=Asta" alt="Asta Maulida's Character Illustration" class="profile-img mx-auto mb-5">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3">ASTA MAULIDA</h1>
+            <p class="text-xl text-white">"Don't be afraid to fail, be afraid of never trying."</p>
+            <div class="lang-selector flex justify-center space-x-3 mt-5">
+                <button data-lang="id">ID</button>
+                <button data-lang="en" class="active">EN</button>
+                <button data-lang="jv">JV</button>
+                <button data-lang="ar">AR</button>
+            </div>
+        </div>
+        <div class="section-title">Personal Data</div>
+        <div class="info-grid mb-10">
+            <div class="info-item"><p class="info-label">Name</p><p>Asta Maulida</p></div>
+            <div class="info-item"><p class="info-label">Place, Date of Birth</p><p>Pekalongan, April 13, 2009</p></div>
+            <div class="info-item"><p class="info-label">Address</p><p>East Dadirejo Village, Dukuh Suruh, RT 01 RW 08, Tirto, Pekalongan</p></div>
+            <div class="info-item"><p class="info-label">Gender</p><p>Female</p></div>
+            <div class="info-item"><p class="info-label">Religion</p><p>Islam</p></div>
+            <div class="info-item"><p class="info-label">Nationality</p><p>Indonesia</p></div>
+            <div class="info-item"><p class="info-label">Status</p><p>Student</p></div>
+            <div class="info-item"><p class="info-label">Email</p><p>astamaulida99@gmail.com</p></div>
+            <div class="info-item"><p class="info-label">Phone</p><p>0895-3169-1918</p></div>
+            <div class="info-item"><p class="info-label">Aspiration</p><p>Successful Entrepreneur</p></div>
+            <div class="info-item"><p class="info-label">Future Hope</p><p>Can continue education to a higher level</p></div>
+        </div>
+        <div class="section-title">Education History</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>SDN 01 Dadirejo (2015-2021)</li>
+            <li>SMPN 1 Tirto (2021-2024)</li>
+            <li>SMK Ma'arif NU Tirto (2024)</li>
+        </ul>
+        <div class="section-title">Achievements</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>2nd rank at TPQ</li>
+        </ul>
+        <div class="section-title">Skills</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Proficient in graphic design using Canva</li>
+            <li>Cooking</li>
+        </ul>
+        <div class="section-title">Experience</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Participated in dance extracurricular activities</li>
+        </ul>
+        <div class="section-title">Activity & Hobby Statistics</div>
+        <div class="chart-container">
+            <div class="chart-item">
+                <canvas id="barChart-en"></canvas>
+            </div>
+            <div class="chart-item">
+                <canvas id="pieChart-en"></canvas>
+            </div>
+            <div class="chart-item md:col-span-2">
+                <canvas id="radarChart-en"></canvas>
+            </div>
+        </div>
+        <footer class="motto text-center">
+            "Be grateful for what you have, fight for what you aspire to."
+            <br>
+            <span class="font-semibold">–Asta</span>
+        </footer>
+    </div>
+
+    <!-- Konten untuk Bahasa Jawa -->
+    <div id="content-jv" class="content">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://placehold.co/160x160/4B007A/FFD700?text=Asta" alt="Foto Profil Asta Maulida" class="profile-img mx-auto mb-5">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3">ASTA MAULIDA</h1>
+            <p class="text-xl text-white">"Aja wedi gagal, nanging wediya yen ora tau nyoba."</p>
+            <div class="lang-selector flex justify-center space-x-3 mt-5">
+                <button data-lang="id">ID</button>
+                <button data-lang="en">EN</button>
+                <button data-lang="jv" class="active">JV</button>
+                <button data-lang="ar">AR</button>
+            </div>
+        </div>
+        <div class="section-title">Biodata Pribadi</div>
+        <div class="info-grid mb-10">
+            <div class="info-item"><p class="info-label">Jeneng</p><p>Asta Maulida</p></div>
+            <div class="info-item"><p class="info-label">Panggonan, Tanggal Lair</p><p>Pekalongan, 13 April 2009</p></div>
+            <div class="info-item"><p class="info-label">Alamat</p><p>Desa Dadirejo Timur, Dukuh Suruh, RT 01 RW 08, Tirto, Pekalongan</p></div>
+            <div class="info-item"><p class="info-label">Jinis Kelamin</p><p>Wadon</p></div>
+            <div class="info-item"><p class="info-label">Agama</p><p>Islam</p></div>
+            <div class="info-item"><p class="info-label">Kewarganegaraan</p><p>Indonesia</p></div>
+            <div class="info-item"><p class="info-label">Status</p><p>Pelajar</p></div>
+            <div class="info-item"><p class="info-label">Email</p><p>astamaulida99@gmail.com</p></div>
+            <div class="info-item"><p class="info-label">No Telpon</p><p>0895-3169-1918</p></div>
+            <div class="info-item"><p class="info-label">Gegayuhan</p><p>Pengusaha Sukses</p></div>
+            <div class="info-item"><p class="info-label">Harapan ing Tembe Mburi</p><p>Bisa neruske sekolah ing level sing luwih dhuwur</p></div>
+        </div>
+        <div class="section-title">Riwayat Pendhidhikan</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>SDN 01 Dadirejo (2015-2021)</li>
+            <li>SMPN 1 Tirto (2021-2024)</li>
+            <li>SMK Ma'arif NU Tirto (2024)</li>
+        </ul>
+        <div class="section-title">Prestasi</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Peringkat 2 ing TPQ</li>
+        </ul>
+        <div class="section-title">Katrampilan</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Duweni katrampilan ndesain grafis nganggo canva</li>
+            <li>Masak</li>
+        </ul>
+        <div class="section-title">Riwayat Urip / Pengalaman</div>
+        <ul class="list-disc pl-8 space-y-3 mb-10">
+            <li>Melu ekstrakurikuler nari</li>
+        </ul>
+        <div class="section-title aksara">ꦱ꧀ꦠꦠꦶꦱ꧀ꦠꦶꦏ꧀ꦏꦼꦒꦶꦪꦠꦤ꧀ꦭꦤ꧀ꦲꦺꦴꦧꦶ</div>
+        <div class="chart-container">
+            <div class="chart-item">
+                <canvas id="barChart-jv"></canvas>
+            </div>
+            <div class="chart-item">
+                <canvas id="pieChart-jv"></canvas>
+            </div>
+            <div class="chart-item md:col-span-2">
+                <canvas id="radarChart-jv"></canvas>
+            </div>
+        </div>
+        <footer class="motto text-center">
+            "Syukuri apa sing ana, perjuangake apa sing dicita-citake."
+            <br>
+            <span class="font-semibold">–Asta</span>
+        </footer>
+    </div>
+
+    <!-- Konten untuk Bahasa Arab -->
+    <div id="content-ar" class="content" dir="rtl">
+        <!-- Header -->
+        <div class="header">
+            <img src="https://placehold.co/160x160/4B007A/FFD700?text=Asta" alt="صورة ملف تعريف أستا ماوليدا" class="profile-img mx-auto mb-5">
+            <h1 class="text-4xl md:text-5xl font-bold mb-3">أستا ماوليدا</h1>
+            <p class="text-xl text-white">"لا تخف من الفشل، بل اخف من عدم المحاولة أبدًا."</p>
+            <div class="lang-selector flex justify-center space-x-3 mt-5">
+                <button data-lang="id">ID</button>
+                <button data-lang="en">EN</button>
+                <button data-lang="jv">JV</button>
+                <button data-lang="ar" class="active">AR</button>
+            </div>
+        </div>
+        <div class="section-title">بيانات شخصية</div>
+        <div class="info-grid mb-10">
+            <div class="info-item"><p class="info-label">الاسم</p><p>أستا ماوليدا</p></div>
+            <div class="info-item"><p class="info-label">المكان، تاريخ الميلاد</p><p>بيكالونجان، 13 أبريل 2009</p></div>
+            <div class="info-item"><p class="info-label">العنوان</p><p>قرية داديريجو الشرقية، دوكوه سوره، آر تي 01 آر دبليو 08، تيرتو، بيكالونجان</p></div>
+            <div class="info-item"><p class="info-label">الجنس</p><p>أنثى</p></div>
+            <div class="info-item"><p class="info-label">الدين</p><p>الإسلام</p></div>
+            <div class="info-item"><p class="info-label">الجنسية</p><p>إندونيسية</p></div>
+            <div class="info-item"><p class="info-label">الحالة</p><p>طالبة</p></div>
+            <div class="info-item"><p class="info-label">البريد الإلكتروني</p><p>astamaulida99@gmail.com</p></div>
+            <div class="info-item"><p class="info-label">رقم الهاتف</p><p>0895-3169-1918</p></div>
+            <div class="info-item"><p class="info-label">الطموح</p><p>رائدة أعمال ناجحة</p></div>
+            <div class="info-item"><p class="info-label">الطموح المستقبلي</p><p>القدرة على مواصلة التعليم إلى مستوى أعلى</p></div>
+        </div>
+        <div class="section-title">التعليم</div>
+        <ul class="list-disc pr-8 space-y-3 mb-10">
+            <li>SDN 01 Dadirejo (2015-2021)</li>
+            <li>SMPN 1 Tirto (2021-2024)</li>
+            <li>SMK Ma'arif NU Tirto (2024)</li>
+        </ul>
+        <div class="section-title">الإنجازات</div>
+        <ul class="list-disc pr-8 space-y-3 mb-10">
+            <li>المرتبة الثانية في TPQ</li>
+        </ul>
+        <div class="section-title">المهارات</div>
+        <ul class="list-disc pr-8 space-y-3 mb-10">
+            <li>مهارة التصميم الجرافيكي باستخدام كانفا</li>
+            <li>الطبخ</li>
+        </ul>
+        <div class="section-title">الخبرة</div>
+        <ul class="list-disc pr-8 space-y-3 mb-10">
+            <li>شاركت في نشاطات الرقص اللامنهجية</li>
+        </ul>
+        <div class="section-title">إحصائيات الأنشطة والهوايات</div>
+        <div class="chart-container">
+            <div class="chart-item">
+                <canvas id="barChart-ar"></canvas>
+            </div>
+            <div class="chart-item">
+                <canvas id="pieChart-ar"></canvas>
+            </div>
+            <div class="chart-item md:col-span-2">
+                <canvas id="radarChart-ar"></canvas>
+            </div>
+        </div>
+        <footer class="motto text-center">
+            "اشكر ما لديك، وجاهد من أجل ما تطمح إليه."
+            <br>
+            <span class="font-semibold">–أستا</span>
+        </footer>
+    </div>
+</div>
+
+<script>
+    // Data untuk semua bahasa
+    const languages = {
+        id: {
+            labels: {
+                bar: ['Tidur', 'Sekolah', 'Belajar Mandiri', 'Hobi', 'Membersihkan Rumah', 'Lain-lain'],
+                pie: ['Memasak', 'Membaca', 'Bulu Tangkis'],
+                radar: ['Memasak', 'Membaca', 'Bulu Tangkis'],
+            },
+            data: {
+                bar: [56, 30, 10, 12, 7, 53], // Total jam dalam seminggu (168 jam)
+                pie: [40, 30, 30], // Persentase hobi
+                radar: [8, 9, 7], // Tingkat minat (1-10)
+            },
+            title: {
+                bar: 'Alokasi Waktu Mingguan (dalam jam)',
+                pie: 'Distribusi Waktu Hobi',
+                radar: 'Tingkat Minat Hobi',
+            }
+        },
+        en: {
+            labels: {
+                bar: ['Sleep', 'School', 'Self-study', 'Hobby', 'Cleaning House', 'Other'],
+                pie: ['Cooking', 'Reading', 'Badminton'],
+                radar: ['Cooking', 'Reading', 'Badminton'],
+            },
+            data: {
+                bar: [56, 30, 10, 12, 7, 53],
+                pie: [40, 30, 30],
+                radar: [8, 9, 7],
+            },
+            title: {
+                bar: 'Weekly Time Allocation (in hours)',
+                pie: 'Hobby Time Distribution',
+                radar: 'Hobby Interest Level',
+            }
+        },
+        jv: {
+            labels: {
+                bar: ['Turu', 'Sekolah', 'Sinau', 'Hobi', 'Reresik Omah', 'Liyane'],
+                pie: ['Masak', 'Maca', 'Bulu Tangkis'],
+                radar: ['Masak', 'Maca', 'Bulu Tangkis'],
+            },
+            data: {
+                bar: [56, 30, 10, 12, 7, 53],
+                pie: [40, 30, 30],
+                radar: [8, 9, 7],
+            },
+            title: {
+                bar: 'Alokasi Wektu Seminggu (ing jam)',
+                pie: 'Sebaran Wektu Hobi',
+                radar: 'Tingkat Minat Hobi',
+            }
+        },
+        ar: {
+            labels: {
+                bar: ['نوم', 'مدرسة', 'دراسة ذاتية', 'هواية', 'تنظيف المنزل', 'أخرى'],
+                pie: ['الطبخ', 'القراءة', 'الريشة الطائرة'],
+                radar: ['الطبخ', 'القراءة', 'الريشة الطائرة'],
+            },
+            data: {
+                bar: [56, 30, 10, 12, 7, 53],
+                pie: [40, 30, 30],
+                radar: [8, 9, 7],
+            },
+            title: {
+                bar: 'تخصيص الوقت الأسبوعي (بالساعات)',
+                pie: 'توزيع وقت الهوايات',
+                radar: 'مستوى الاهتمام بالهوايات',
+            }
+        },
+    };
+
+    let barChart, pieChart, radarChart;
+
+    const switchLanguage = (lang) => {
+        document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+        document.getElementById(`content-${lang}`).classList.add('active');
+
+        document.querySelectorAll('.lang-selector button').forEach(el => el.classList.remove('active'));
+        document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+
+        updateCharts(lang);
+    };
+
+    const updateCharts = (lang) => {
+        const langData = languages[lang];
+
+        if (barChart) barChart.destroy();
+        if (pieChart) pieChart.destroy();
+        if (radarChart) radarChart.destroy();
+
+        // Bar Chart
+        const barCtx = document.getElementById(`barChart-${lang}`) || document.getElementById('barChart');
+        if (barCtx) {
+            barChart = new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: langData.labels.bar,
+                    datasets: [{
+                        label: langData.title.bar,
+                        data: langData.data.bar,
+                        backgroundColor: ['#A020F0', '#4B0082', '#6A0DAD', '#8A2BE2', '#9370DB', '#DDA0DD'],
+                        borderColor: '#FFD700',
+                        borderWidth: 1,
+                        borderRadius: 5,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#E6E6FA' },
+                            grid: { color: 'rgba(147, 112, 219, 0.3)' }
+                        },
+                        x: {
+                            ticks: { color: '#E6E6FA' },
+                            grid: { color: 'rgba(147, 112, 219, 0.3)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: langData.title.bar,
+                            color: '#FFD700',
+                            font: { size: 18 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Pie Chart
+        const pieCtx = document.getElementById(`pieChart-${lang}`) || document.getElementById('pieChart');
+        if (pieCtx) {
+            pieChart = new Chart(pieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: langData.labels.pie,
+                    datasets: [{
+                        label: langData.title.pie,
+                        data: langData.data.pie,
+                        backgroundColor: ['#8A2BE2', '#9932CC', '#BA55D3'],
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#E6E6FA' }
+                        },
+                        title: {
+                            display: true,
+                            text: langData.title.pie,
+                            color: '#FFD700',
+                            font: { size: 18 }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Radar Chart
+        const radarCtx = document.getElementById(`radarChart-${lang}`) || document.getElementById('radarChart');
+        if (radarCtx) {
+            radarChart = new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: langData.labels.radar,
+                    datasets: [{
+                        label: langData.title.radar,
+                        data: langData.data.radar,
+                        backgroundColor: 'rgba(147, 112, 219, 0.4)',
+                        borderColor: '#FFD700',
+                        pointBackgroundColor: '#FFD700',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#FFD700'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: { borderWidth: 3 }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(147, 112, 219, 0.3)' },
+                            grid: { color: 'rgba(147, 112, 219, 0.3)' },
+                            pointLabels: { color: '#E6E6FA' },
+                            ticks: { display: false, color: '#E6E6FA' },
+                            suggestedMin: 0,
+                            suggestedMax: 10
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: langData.title.radar,
+                            color: '#FFD700',
+                            font: { size: 18 }
+                        }
+                    }
+                }
+            });
+        }
+    };
+
+    document.querySelectorAll('.lang-selector button').forEach(button => {
+        button.addEventListener('click', () => {
+            const lang = button.getAttribute('data-lang');
+            switchLanguage(lang);
+        });
+    });
+
+    // JavaScript untuk efek partikel berjatuhan yang diperbarui
+    const particleColors = ['#FFFFFF', '#FFD700', '#C0C0C0', '#DDA0DD', '#B0E0E6'];
+    
+    function createFallingParticle() {
+        const particle = document.createElement('div');
+        particle.classList.add('falling-particle');
+        
+        const size = Math.random() * 3 + 2; // Ukuran partikel lebih besar
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        particle.style.left = `${Math.random() * 100}vw`;
+        
+        const animationDuration = Math.random() * 12 + 10;
+        const animationDelay = Math.random() * 5;
+        particle.style.animationDuration = `${animationDuration}s`;
+        particle.style.animationDelay = `${animationDelay}s`;
+        
+        const color = particleColors[Math.floor(Math.random() * particleColors.length)];
+        particle.style.backgroundColor = color;
+        particle.style.boxShadow = `0 0 ${size * 3}px ${color}, 0 0 ${size * 6}px ${color}`;
+        
+        const randomX = (Math.random() - 0.5) * 50;
+        particle.style.animationName = `fall-twinkle-${randomX}`;
+        
+        const styleSheet = document.styleSheets[0];
+        const keyframes = `@keyframes fall-twinkle-${randomX} {
+            0% { transform: translate(0, -10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            50% { opacity: 0.7; }
+            90% { opacity: 1; }
+            100% { transform: translate(${randomX}vw, 105vh) rotate(720deg); opacity: 0; }
+        }`;
+        styleSheet.insertRule(keyframes, styleSheet.cssRules.length);
+
+        document.body.appendChild(particle);
+
+        particle.addEventListener('animationend', () => {
+            particle.remove();
+        });
+    }
+
+    // Buat partikel lebih sering
+    setInterval(createFallingParticle, 80);
+
+    window.onload = () => {
+        switchLanguage('id');
+    };
+
+</script>
+
+</body>
+</html>
